@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные направления развития современных Интернет-технологий — лонгрид</title>
+<meta name="description" content="Мультимедиа-лонгрид: ИКТ, цифровая экономика, Индустрия 4.0, Web 3.0 и применение технологий в образовании">
+<style>
+:root{
+  --bg:#0b0f1a; --bg2:#101728; --card:#161f33; --line:#24304d;
+  --text:#e8edf7; --muted:#9aa7c0; --accent:#4f8cff; --accent2:#7c5cff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.75}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:1000;transition:width .1s linear}
+header.topbar{position:fixed;top:0;left:0;right:0;z-index:900;background:rgba(11,15,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.topbar a{color:var(--muted);text-decoration:none;font-size:14px}
+.topbar a:hover{color:var(--text)}
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:120px 20px 60px;
+ background:radial-gradient(1000px 500px at 20% 20%, rgba(79,140,255,.18), transparent 60%),
+            radial-gradient(800px 400px at 80% 60%, rgba(124,92,255,.18), transparent 60%), var(--bg)}
+.hero h1{font-size:clamp(30px,5vw,54px);max-width:900px;margin:0 auto 18px;background:linear-gradient(90deg,#fff,#9ec0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:var(--muted);max-width:640px;margin:0 auto 34px;font-size:18px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--muted);font-size:13px;margin:0 6px 10px;background:rgba(255,255,255,.03)}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;font-weight:600;margin:0 8px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+main{max-width:860px;margin:0 auto;padding:40px 22px}
+nav.toc{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:50px}
+nav.toc h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+nav.toc ol{list-style:none;counter-reset:toc}
+nav.toc li{counter-increment:toc;margin:6px 0}
+nav.toc a{color:var(--text);text-decoration:none;display:flex;gap:12px;padding:6px 10px;border-radius:8px;transition:.2s}
+nav.toc a:hover{background:rgba(79,140,255,.12);color:#bcd2ff}
+nav.toc a::before{content:counter(toc,decimal-leading-zero);color:var(--accent);font-weight:700}
+section{margin-bottom:70px;scroll-margin-top:90px}
+h2{font-size:clamp(24px,3.2vw,34px);margin-bottom:20px;padding-left:16px;border-left:4px solid var(--accent)}
+h3{font-size:21px;margin:32px 0 12px;color:#cfe0ff}
+p{margin:0 0 18px;color:var(--text)}
+p.lead{font-size:19px;color:#cdd9ee}
+figure{margin:30px 0}
+figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.video-wrap{margin:30px 0;position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:26px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h4{margin-bottom:8px;font-size:17px}
+.card p{font-size:14.5px;color:var(--muted);margin:0}
+.card .num{font-size:26px;margin-bottom:10px}
+blockquote{border-left:4px solid var(--accent2);background:rgba(124,92,255,.08);padding:16px 22px;border-radius:0 12px 12px 0;margin:26px 0;color:#dfe7f7;font-style:italic}
+.stats{margin:34px 0}
+.bar-row{margin:16px 0}
+.bar-label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.bar-track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.accordion{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--bg2)}
+.accordion button{width:100%;text-align:left;background:none;border:0;color:var(--text);padding:16px 20px;font-size:16.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.accordion .chev{transition:.3s;color:var(--accent)}
+.accordion.open .chev{transform:rotate(180deg)}
+.accordion .body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 20px}
+.accordion.open .body{max-height:600px;padding:0 20px 18px}
+.accordion .body p{color:var(--muted);font-size:15px;margin:0}
+ol.src{counter-reset:src;list-style:none}
+ol.src li{counter-increment:src;margin:14px 0;padding-left:46px;position:relative;font-size:15px;color:var(--muted)}
+ol.src li::before{content:counter(src);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+a{color:#8fb4ff}
+.conclusion{background:linear-gradient(135deg,rgba(79,140,255,.12),rgba(124,92,255,.12));border:1px solid var(--line);border-radius:18px;padding:28px}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:34px 20px;text-align:center;color:var(--muted);font-size:14px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:640px){.topbar-inner{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <strong>Интернет-технологии · Лонгрид</strong>
+    <a href="#toc">Содержание</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="badge">ИКТ и Интернет-технологии 2023–2026</span>
+    <span class="badge">Web 3.0</span>
+    <span class="badge">Образование</span>
+    <h1>Основные направления развития современных Интернет-технологий</h1>
+    <p class="sub">Мультимедиа-лонгрид о переходе от централизованного интернета к децентрализованному: 5G и edge computing, Индустрия 4.0, Web 3.0 и их применение в образовании.</p>
+    <a class="btn" href="#toc">Читать лонгрид</a>
+    <a class="btn ghost" href="#conclusion">Сразу к выводам</a>
+  </div>
+</div>
+
+<main>
+<nav class="toc" id="toc">
+  <h2>Содержание</h2>
+  <ol>
+    <li><a href="#intro">Введение: текущее состояние ИКТ и Интернет-технологий</a></li>
+    <li><a href="#economy">Цифровая экономика</a></li>
+    <li><a href="#industry">Индустрия 4.0</a></li>
+    <li><a href="#web3">Web 3.0: два прочтения и ключевые тренды</a></li>
+    <li><a href="#xr">VR, AR и MR: главный тренд Web 3.0</a></li>
+    <li><a href="#edu-immersive">Применение в образовании: иммерсивное обучение</a></li>
+    <li><a href="#edu-blockchain">Цифровое портфолио и верификация достижений</a></li>
+    <li><a href="#edu-ai">Персонализация обучения на основе ИИ</a></li>
+    <li><a href="#edu-token">Экономика знаний: токенизация достижений</a></li>
+    <li><a href="#edu-ru">Состояние ИКТ в российском образовании</a></li>
+    <li><a href="#conclusion">Заключение и выводы</a></li>
+    <li><a href="#sources">Список литературы</a></li>
+  </ol>
+</nav>
+
+<section id="intro" class="reveal">
+  <h2>1. Введение: текущее состояние ИКТ и Интернет-технологий</h2>
+  <p class="lead">Период 2023–2026 годов — это переход инфокоммуникационных технологий от экстенсивного роста к глубокой структурной перестройке информационной инфраструктуры.</p>
+  <p>Ключевая тенденция этапа — смещение вычислительных и коммуникационных нагрузок от централизованных облачных центров обработки данных к распределённым и децентрализованным архитектурам. В технологическом плане это выражается в трёх взаимосвязанных процессах: развитии сетей пятого поколения (5G) и начале исследований систем связи шестого поколения (6G), массовом внедрении периферийных (граничных) вычислений (edge computing), а также интеграции промышленных и потребительских устройств в единую сетецентрическую среду.</p>
+
+  <figure class="reveal">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Celluar_Antenna_with_tower_for_5G.jpg?width=1200" alt="Башня сотовой связи 5G">
+    <figcaption>Башня сотовой связи с антенной 5G. Фото: Steve Kazella, Wikimedia Commons (CC BY-SA)</figcaption>
+  </figure>
+
+  <p>Периферийные вычисления в связке с 5G переносят функции вычислений, хранения и обработки данных на границу сети — в непосредственной близости от источника данных. Это принципиально для приложений, требующих минимальных задержек: дистанционного управления робототехникой, облачных игр, технологий виртуальной и дополненной реальности. Концепция multi-access edge computing (MEC), стандартизируемая ETSI, рассматривается как элемент цифровой трансформации отраслей, обеспечивающий сервисы реального времени во всех секторах экономики [2].</p>
+
+  <div class="stats reveal">
+    <div class="bar-row"><div class="bar-label"><span>Зрелость направления: сети 5G</span><span>высокая</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Зрелость направления: edge computing</span><span>растущая</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Зрелость направления: 6G (исследования)</span><span>ранняя</span></div><div class="bar-track"><div class="bar-fill" data-w="25"></div></div></div>
+  </div>
+
+  <p>Социальный контекст развития ИКТ определяется, во-первых, проблемой цифрового неравенства: различия в доступе к высокоскоростному интернету между регионами и социальными группами сохраняются и требуют целенаправленной государственной политики. Во-вторых, наблюдается трансформация рынка труда: автоматизация рутинных операций, распространение генеративного ИИ и рост платформенной занятости меняют структуру востребованных компетенций. В-третьих, меняются модели потребления контента — от линейного вещания к персонализированным потокам рекомендаций. В российских условиях эти процессы институционализированы в рамках национальных программ цифрового развития [1].</p>
+</section>
+
+<section id="economy" class="reveal">
+  <h2>2. Цифровая экономика</h2>
+  <p>Под цифровой экономикой понимается хозяйственная деятельность, основным фактором производства которой выступают данные в цифровом виде, а также широкий диапазон экономической активности, трансформирующий аналоговые отношения между населением, государством и бизнесом в цифровой формат [1].</p>
+  <p>Тренд десятилетия — цифровизация критически важных процессов: в здравоохранении (телемедицина, электронные медицинские карты, медицинский ИИ), государственном управлении (порталы госуслуг, межведомственный электронный документооборот) и финансах (цифровые банки, удалённая идентификация, цифровой рубль). Роль Интернет-технологий раскрывается через три механизма:</p>
+  <div class="grid">
+    <div class="card"><div class="num">🧩</div><h4>Платформенные решения</h4><p>Программно-аппаратные комплексы, агрегирующие участников рынка и снижающие транзакционные издержки взаимодействия.</p></div>
+    <div class="card"><div class="num">🔌</div><h4>API-экономика</h4><p>Открытые программные интерфейсы позволяют интегрировать сервисы разных организаций в сквозные пользовательские сценарии.</p></div>
+    <div class="card"><div class="num">⚙️</div><h4>Сквозная автоматизация</h4><p>Объединение этапов сбора, обработки, принятия решений и контроля на основе данных.</p></div>
+  </div>
+  <p>Цифровая трансформация финансов и других отраслей меняет традиционные подходы к предоставлению услуг, снижает операционные расходы и ускоряет процедуры контроля и управления рисками [1].</p>
+</section>
+
+<section id="industry" class="reveal">
+  <h2>3. Индустрия 4.0</h2>
+  <p class="lead">«Индустрия 4.0» — переход к полностью автоматизированному цифровому производству, управляемому интеллектуальными системами в реальном времени и связанному с внешней средой в масштабах глобальных промышленных сетей [3].</p>
+  <figure class="reveal">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Embedded_World_2014_Industry_40_model.jpg?width=1200" alt="Модель Индустрии 4.0">
+    <figcaption>Модель «Индустрия 4.0», Embedded World 2014. Wikimedia Commons (CC BY-SA)</figcaption>
+  </figure>
+  <p>В основе концепции — глубокая интеграция цифровой и физической составляющих производства: гибкое взаимодействие виртуальных и физических производственных систем, киберфизические производственные системы, массовая цифровизация бизнес-процессов предприятия [3]. Перспективные информационные технологии этой парадигмы:</p>
+
+  <div class="accordion open">
+    <button>1. Промышленный интернет вещей (IIoT)<span class="chev">▾</span></button>
+    <div class="body"><p>Инфраструктура взаимосвязанных сенсоров, контроллеров и производственного оборудования, обеспечивающая непрерывный сбор телеметрии и управление технологическими процессами в масштабе предприятия.</p></div>
+  </div>
+  <div class="accordion">
+    <button>2. Цифровые двойники (Digital Twins)<span class="chev">▾</span></button>
+    <div class="body"><p>Виртуальные копии физических объектов и процессов, позволяющие анализировать работу реальных устройств, прогнозировать их состояние и оптимизировать операции; внедрение цифровых двойников — инструмент мониторинга производственных процессов на стадиях проектирования, производства и эксплуатации изделий [4].</p></div>
+  </div>
+  <div class="accordion">
+    <button>3. Киберфизические системы<span class="chev">▾</span></button>
+    <div class="body"><p>Системы, основанные на интеграции вычислений с физическими процессами: оборудование, датчики и информационные системы соединены между собой и способны функционировать практически автономно, опираясь на интернет вещей, большие данные, облачные вычисления и методы ИИ [4].</p></div>
+  </div>
+  <div class="accordion">
+    <button>4. Аддитивные технологии<span class="chev">▾</span></button>
+    <div class="body"><p>Послойное цифровое производство (3D-печать), позволяющее перейти от серийного выпуска к мелкосерийной персонализированной продукции; в российской промышленности отмечается переход к гибким системам, подстраивающимся под требования нового изделия при сохранении управления качеством и затратами [4].</p></div>
+  </div>
+</section>
+
+<section id="web3" class="reveal">
+  <h2>4. Web 3.0: два прочтения и ключевые тренды</h2>
+  <p>Web 3.0 описывает третий этап эволюции Всемирной паутины — после статической «паутины чтения» (Web 1.0) и «паутины чтения-записи» (Web 2.0). В научной литературе сложилось два взаимодополняющих понимания Web 3.0:</p>
+  <blockquote>Первое восходит к идее <b>семантической паутины</b>: сеть, где данные представлены в машиночитаемом виде и связаны стандартизированными онтологиями, а машины способны логически выводить новое знание. Второе, популярное в 2020-е, отождествляет Web 3.0 (Web3) с <b>децентрализованным вебом</b> на основе распределённых реестров, где пользователи владеют своими данными и цифровыми активами [5].</blockquote>
+  <p>Оба прочтения сходятся: новым вебом должна стать среда, ориентированная на интеллектуальную обработку данных, доверие и восстановление контроля пользователей над информацией [6]. Развитие Web 3.0 в 2023–2026 годах демонстрирует конвергенцию этих линий: синтез машиночитаемого представления данных с неизменяемым реестром владения рассматривается как основа «децентрализованных графов знаний» [5]. При этом текущее состояние Web3 остаётся ранним: большинство приложений децентрализованного веба опираются на интерфейсы Web 2.0, а базовые функции интернета пока не имеют полноценных децентрализованных аналогов [7].</p>
+  <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/sCghtkcLe6Y" title="Что такое Web 3.0 простыми словами" allowfullscreen loading="lazy"></iframe></div>
+  <p>Ключевые технологические тренды Web 3.0: семантическая паутина (стандарты RDF, OWL, SPARQL и графы знаний); децентрализация на основе блокчейна и смарт-контрактов; применение ИИ для генерации и модерации контента; экономика создателей (Creator Economy), в которой авторы монетизируют результаты труда без централизованных посредников [7].</p>
+  <div class="grid">
+    <div class="card"><div class="num">📱</div><h4>dApps</h4><p>Децентрализованные приложения: логика исполняется в распределённой сети узлов, а не на серверах одной компании — без единой точки отказа и цензуры [6].</p></div>
+    <div class="card"><div class="num">📜</div><h4>Смарт-контракты</h4><p>Самоисполняющиеся соглашения на блокчейн-платформе: проверки, расчёты и соответствие нормам — без участия посредников [7].</p></div>
+    <div class="card"><div class="num">🖼️</div><h4>NFT</h4><p>Механизм закрепления уникального права владения цифровым активом с прослеживаемой историей владения [7].</p></div>
+    <div class="card"><div class="num">🏛️</div><h4>DAO</h4><p>Децентрализованные автономные организации: решения принимают владельцы токенов управления по правилам, зашитым в смарт-контракты [6].</p></div>
+  </div>
+</section>
+
+<section id="xr" class="reveal">
+  <h2>5. VR, AR и MR: главный тренд Web 3.0</h2>
+  <p>Наиболее зрелым и практически значимым направлением Web 3.0 сегодня является комплекс технологий иммерсивной реальности — XR (extended reality).</p>
+  <figure class="reveal">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Student_explores_an_environment_using_a_VR_headset..jpg?width=1200" alt="Студент в VR-шлеме">
+    <figcaption>Студент исследует виртуальную среду в VR-гарнитуре. Фото: JFarbarik, Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+  </figure>
+  <p><b>Виртуальная реальность (VR)</b> — искусственно созданный, генерируемый компьютером мир, передаваемый пользователю путём воздействия на органы чувств; её характеристики — эффект присутствия, погружение и способность управления объектами, а основная функция — создание опыта, недоступного в реальном мире [10]. <b>Дополненная реальность (AR)</b>, в отличие от виртуальной, не замещает реальный мир, а дополняет его: двух- и трёхмерные объекты накладываются на изображение с камеры; достоинство AR — доступность оборудования, достаточно современного смартфона [10]. <b>Смешанная реальность (MR)</b> занимает промежуточное положение: цифровые объекты не просто накладываются на реальность, а взаимодействуют с ней — учитывают геометрию пространства, освещение и действия пользователя [10].</p>
+  <p>Аппаратное обеспечение включает шлемы и очки VR с оптической системой, трекингом положения и движением глаз; контроллеры и сенсорные перчатки; внешние трекинг-системы и камеры глубины; носимые устройства AR. Программное обеспечение строится на игровых и промышленных движках (Unity, Unreal Engine), SDK производителей гарнитур и платформах разработки XR-приложений [10].</p>
+  <p>Рынок переживает три взаимосвязанных сдвига: переход от гарнитур, требующих мощного ПК, к автономным (standalone) устройствам; развитие облачного XR, где часть рендеринга переносится в периферийные узлы 5G-сетей [2]; и формирование метавселенных — устойчивых виртуальных пространств, объединяющих социальные, экономические и образовательные сценарии; блокчейн, NFT и смарт-контракты определяют экономическую модель метавселенной и её масштабируемость [7].</p>
+  <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/qqFsZ4F11-Y" title="VR в образовании" allowfullscreen loading="lazy"></iframe></div>
+</section>
+
+<section id="edu-immersive" class="reveal">
+  <h2>6. Применение в образовании: иммерсивное обучение</h2>
+  <p>Использование VR/AR/MR расширяет рамки традиционного обучения, позволяя моделировать опасные и сложные для воспроизведения в аудитории объекты и процессы; студенты получают опыт, близкий к практическому [9]. Виртуальные лаборатории химии, физики и биологии позволяют проводить опыты, имитирующие реальные эксперименты; виртуальные экскурсии — знакомиться с устройством технических объектов и исторических памятников; AR-приложения дают возможность рассмотреть строение молекул, магнитные линии и анатомические структуры так, будто обучающийся находится внутри объекта [9, 10].</p>
+  <div class="stats reveal">
+    <div class="bar-row"><div class="bar-label"><span>Сокращение времени освоения навыков (VR-симуляторы в медицине)</span><span>25–30%</span></div><div class="bar-track"><div class="bar-fill" data-w="28"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Сокращение времени освоения процессов (VR в строительном образовании)</span><span>19–22%</span></div><div class="bar-track"><div class="bar-fill" data-w="20"></div></div></div>
+    <div class="bar-row"><div class="bar-label"><span>Ускорение подготовки к обслуживанию производственных систем</span><span>20–25%</span></div><div class="bar-track"><div class="bar-fill" data-w="22"></div></div></div>
+  </div>
+  <p>Эмпирические данные подтверждают эффективность: количество обучавшихся с использованием VR/AR выросло с ~315 тыс. человек в 2017–2018 учебном году до 1,25 млн в 2021–2022 годах [9]. При этом исследователи фиксируют ограничения: длительное непрерывное использование VR-гарнитур (более 15–20 минут) вызывает снижение концентрации и утомление, что требует дозированного применения с учётом возрастных особенностей [10].</p>
+</section>
+
+<section id="edu-blockchain" class="reveal">
+  <h2>7. Цифровое портфолио и верификация достижений</h2>
+  <p>Второе направление — применение распределённых реестров для создания неизменяемых цифровых дипломов, сертификатов и фиксации академических достижений. Технологическая основа — модель суверенной цифровой идентичности (Self-Sovereign Identity, SSI): данные о личности и достижениях хранятся у самого пользователя в зашифрованном виде, история операций публикуется в децентрализованном реестре, а операции обеспечиваются смарт-контрактами [8].</p>
+  <figure class="reveal">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blockchain_workflow.png?width=1200" alt="Схема работы блокчейна">
+    <figcaption>Схема формирования блоков распределённого реестра. Wikimedia Commons</figcaption>
+  </figure>
+  <p>Реализации SSI на блокчейне с алгоритмом консенсуса Proof of Stake демонстрируют достаточную для реестровых сервисов производительность при существенно меньшем энергопотреблении, чем системы на базе Proof of Work [8]. Для образования это означает появление верифицируемого цифрового портфолио выпускника: работодатель проверяет подлинность документа об образовании за минуты, а подделка исключается криптографическими механизмами.</p>
+</section>
+
+<section id="edu-ai" class="reveal">
+  <h2>8. Персонализация обучения на основе ИИ</h2>
+  <p>Третье направление — адаптивные образовательные траектории и интеллектуальные тьюторы. ИИ позволяет анализировать большие массивы данных об учебной деятельности, выявлять сильные и слабые стороны обучающегося, адаптировать контент и уровень сложности заданий в реальном времени [12].</p>
+  <figure class="reveal">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/AI_Humans_and_Robots.jpg?width=1200" alt="Искусственный интеллект">
+    <figcaption>Иллюстрация связки ИИ и человека. Фото: Bovee, Wikimedia Commons (CC BY 2.0)</figcaption>
+  </figure>
+  <p>Нейросетевые модели применяются для классификации обучающихся по уровню знаний, прогнозирования успеваемости, определения оптимальных траекторий обучения и подбора учебных материалов; в архитектуре адаптивных систем выделяются уровни сбора данных об активности учащегося, обработки и генерации рекомендаций [12]. Систематические обзоры зарубежных исследований фиксируют: учащиеся, использующие интеллектуальные тьюторские системы, в подавляющем большинстве контролируемых экспериментов демонстрируют лучшие результаты, чем при традиционных формах обучения — более быстрое освоение понятий и улучшенное удержание знаний [12].</p>
+</section>
+
+<section id="edu-token" class="reveal">
+  <h2>9. Экономика знаний: токенизация достижений</h2>
+  <p>Четвёртое направление — токенизация образовательных результатов и модели learn-to-earn («учись и зарабатывай»). Токенизация — трансформация учёта и управления активами, при которой актив (сертификат, микроквалификация, право доступа к курсу) представляется в виде программируемого цифрового токена, что обеспечивает прозрачность прав, снижение издержек и расширение ликвидности [11].</p>
+  <p>В применении к высшему образованию предлагаются модели, где образовательные активы токенизируются и связываются с финансированием обучения — включая механизмы, распределяющие будущие доходы выпускника между инвесторами в его образование [11]. Модели learn-to-earn вознаграждают обучающихся токенами за прохождение учебных модулей, решая характерную проблему онлайн-образования — недостаток устойчивой мотивации; токенизация микроквалификаций формирует портфель проверяемых достижений, признаваемый работодателями на протяжении всей карьеры [11].</p>
+</section>
+
+<section id="edu-ru" class="reveal">
+  <h2>10. Состояние ИКТ в российском образовании</h2>
+  <p>В России цифровизация образования институционально оформлена федеральным проектом «Цифровая образовательная среда» в составе национального проекта «Образование»: оснащение образовательных организаций современным оборудованием, внедрение всероссийской информационной системы электронной образовательной среды, развитие образовательного контента и поддержка отечественных платформ [9].</p>
+  <p>Наблюдается рост государственного финансирования проектов в сфере иммерсивных технологий; отечественный рынок VR/AR-решений для образования развивается как в сегменте дополнительного образования, так и в направлении решений, претендующих на включение в общеобразовательные программы [10]. Вместе с тем исследователи отмечают, что масштабы применения VR/AR в российском образовании пока локальны, а для реализации потенциала цифровых инноваций требуются наращивание финансирования, подготовка педагогических кадров, единые стандарты оценки VR/AR-курсов и совершенствование нормативно-правовой базы [9].</p>
+</section>
+
+<section id="conclusion" class="reveal">
+  <h2>11. Заключение и выводы</h2>
+  <div class="conclusion">
+    <p>Развитие Интернет-технологий определяется конвергенцией двух векторов: <b>инфраструктурным</b> (сети 5G, периферийные вычисления, распределённые архитектуры) и <b>содержательным</b> (Web 3.0 — семантическая паутина, децентрализация, иммерсивные среды, экономика владения цифровыми активами).</p>
+    <p>Применительно к образованию наиболее важны, по убыванию практической значимости: связка иммерсивных технологий (VR/AR/MR) с адаптивными системами на основе ИИ; блокчейн-верификация образовательных достижений на базе суверенной цифровой идентичности; токенизация квалификаций в экономике знаний.</p>
+  </div>
+  <h3>Обоснование иерархии</h3>
+  <p><b>1. Эффективность обучения.</b> VR-симуляторы дают измеримый дидактический эффект (сокращение времени освоения практических навыков на 20–30%), а ИИ-тьюторы масштабируют персонализированную поддержку до уровня, недостижимого для одного преподавателя [9, 12]. Семантический поиск улучшает доступ к информации, но не изменяет саму процедуру формирования навыка.</p>
+  <p><b>2. Снижение издержек.</b> Виртуальные лаборатории и тренажёры устраняют расходы на расходные материалы, оборудование и безопасность при проведении опасных экспериментов; блокчейн-реестры дипломов снижают издержки верификации квалификаций [8]. Для университетов это прямая экономическая выгода.</p>
+  <p><b>3. Востребованность выпускников.</b> Цифровые портфолио с верифицируемыми микроквалификациями формируют прозрачную, проверяемую и переносимую репутацию специалиста, отвечая потребностям рынка гибкой занятости и связывая университет с отраслевой экономикой Индустрии 4.0 [11].</p>
+  <p>Таким образом, приоритет для университетов — комплекс «иммерсивная среда обучения + верифицируемое цифровое портфолио + адаптивная ИИ-поддержка»: он даёт измеримый образовательный, экономический и карьерный эффект. Семантическая инфраструктура Web 3.0 останется необходимой основой интеграции этих решений, но её эффект носит вспомогательный характер.</p>
+</section>
+
+<section id="sources" class="reveal">
+  <h2>12. Список литературы</h2>
+  <ol class="src">
+    <li>Легкая, Л. А. Современное состояние цифровой экономики / Л. А. Легкая, Э. М. Оздамирова, В. В. Каргинова // Экономика: вчера, сегодня, завтра. – 2023. – Т. 13, № 1А. – С. 235–240. – <a href="https://doi.org/10.34670/AR.2023.47.38.025" target="_blank" rel="noopener">DOI 10.34670/AR.2023.47.38.025</a></li>
+    <li>5G MEC. Периферийные вычисления: техническая белая книга / Huawei Technologies Co., Ltd. – Шэньчжэнь, 2021. – 68 с. – <a href="https://www.huawei.ru/upload/medialibrary/851/851dc30a84f2774170bc8019d012e82f.pdf" target="_blank" rel="noopener">URL</a></li>
+    <li>Афанасьев, А. А. Индустрия 4.0: к вопросу о перспективах цифровой трансформации промышленности в России // Вопросы инновационной экономики. – 2023. – Т. 13, № 3. – С. 1427–1446. – <a href="https://doi.org/10.18334/vinec.13.3.117880" target="_blank" rel="noopener">DOI 10.18334/vinec.13.3.117880</a></li>
+    <li>Гостева, О. В. Особенности применения цифровых двойников на российских промышленных предприятиях / О. В. Гостева, О. В. Пацук // Международный научно-исследовательский журнал. – 2023. – № 8 (134). – <a href="https://doi.org/10.23670/IRJ.2023.134.14" target="_blank" rel="noopener">DOI 10.23670/IRJ.2023.134.14</a></li>
+    <li>Seneviratne, O. Web 3.0 Meets Web3: Exploring the Convergence of Semantic Web and Blockchain Technologies / O. Seneviratne, D. L. McGuinness // ESWC 2023 Workshops. – CEUR-WS, 2023. – Vol. 3443. – <a href="https://ceur-ws.org/Vol-3443/ESWC_2023_TrusDeKW_paper_247.pdf" target="_blank" rel="noopener">URL</a></li>
+    <li>Web3: The Next Internet Revolution // arXiv. – 2023. – arXiv:2304.06111. – <a href="https://arxiv.org/abs/2304.06111" target="_blank" rel="noopener">URL</a></li>
+    <li>Мальсагова, Р. Г. Блокчейн, криптовалюта, NFT, Web 3.0 и SMART-контракт как технологии развития и масштабирования метавселенных / Р. Г. Мальсагова, М. В. Дугаев, С. А. Ефремова // Инновации и инвестиции. – 2023. – № 10. – С. 203–210.</li>
+    <li>Акутин, А. С. Децентрализованный реестр данных в технологии суверенной личности / А. С. Акутин, А. В. Бровко // Инженерный вестник Дона. – 2023. – № 6. – <a href="https://ivdon.ru/ru/magazine/archive/n6y2023/8482" target="_blank" rel="noopener">URL</a></li>
+    <li>Данилова, Т. В. Использование виртуальной и дополненной реальности в высшем образовании / Т. В. Данилова, М. Ю. Бурыкина, И. Е. Крамарева // Управление образованием: теория и практика. – 2024. – Т. 14, № 1-2. – С. 133–142. – <a href="https://doi.org/10.25726/f9680-6664-9306-k" target="_blank" rel="noopener">DOI 10.25726/f9680-6664-9306-k</a></li>
+    <li>Григорьева, И. В. Анализ вызовов, условий и рисков использования иммерсивных технологий VR и AR в образовании // Вестник Университета Российского инновационного образования. – 2024. – № 1. – С. 45–57. – <a href="https://doi.org/10.24412/2949-4524-2024-1-45-57" target="_blank" rel="noopener">DOI 10.24412/2949-4524-2024-1-45-57</a></li>
+    <li>Son-Turan, S. Tokenization and NFTs: A Tokenized Income Sharing Model for Higher Education // Web3 and the Digital Economy. – Cham : Springer, 2023. – P. 145–158. – <a href="https://doi.org/10.1007/978-3-031-30069-1_9" target="_blank" rel="noopener">DOI 10.1007/978-3-031-30069-1_9</a></li>
+    <li>Ущеко, А. В. Применение искусственного интеллекта для обеспечения адаптивности образования // Вестник науки. – 2023. – № 6 (63), Т. 4. – С. 859–866.</li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  Лонгрид подготовлен в рамках лабораторной работы №3 по дисциплине «Интернет-технологии» · Носов В. В., группа ИДМ-26-06 · МГТУ «СТАНКИН», 2026
+</footer>
+
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+});
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';});
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal, .stats').forEach(el=>io.observe(el));
+document.querySelectorAll('.accordion button').forEach(btn=>{
+  btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
